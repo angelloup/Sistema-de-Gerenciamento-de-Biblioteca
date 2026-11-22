@@ -1,6 +1,6 @@
 import os
 
-ARQUIVO_DADOS = "biblioteca.txt"
+ARQUIVO_DADOS = "biblioteca.csv"
 
 def salvar_livros(livros):
     with open(ARQUIVO_DADOS, "w", encoding="utf-8") as f:
@@ -34,12 +34,21 @@ def carregar_livros():
 
 acervo = carregar_livros() # Mantém a memória no baseada no registro do Arquivo (Yan)
 
+def resultar(lista):
+    for n in lista:
+        print(f"título: {n['titulo']}")
+        print(f"autor: {n['autor']}")
+        print(f"genero: {n['genero']}")
+        print(f"ano: {n['ano']}")
+        print(f"status: {n['status']}")
+        print("------------")
+
 def cadastrar():
     titulo = input("Digite o titulo do livro: ")
     autor = input("Digite o autor do livro: ")
     genero = input("Digite o genero do livro: ")
     ano = int(input("Digite o ano do livro: "))
-    status = input("Digite o status do livro (disponível ou não para aluguel): ")
+    status = input("Digite o status do livro (Disponível ou Não Disponível): ")
     newbook = {
         "titulo": titulo,
         "autor": autor,
@@ -51,13 +60,10 @@ def cadastrar():
     adicionar_livro(newbook)
 
 def listar():
-    for n in acervo:
-        print(f"título: {n['titulo']}")
-        print(f"autor: {n['autor']}")
-        print(f"genero: {n['genero']}")
-        print(f"ano: {n['ano']}")
-        print(f"status: {n['status']}")
-        print("------------")
+    if not acervo:
+        print("\nNenhum livro cadastrado.")
+    else:
+        resultar(acervo)
 
 def buscar():
     titulo = input("Digite o titulo do livro: ")
@@ -103,6 +109,35 @@ def excluir():
     if encontrado == False:
         print("Livro não encontrado!")
 
+def filtrar():
+    print("Filtrar por Gênero ou Status:")
+    filtro = input().lower()
+
+    if filtro == "genero" or filtro == "gênero":
+        livros_genero = []
+        print("Qual gênero do livro?")
+        genero = input().lower()
+        for n in acervo:
+            if genero.lower() == n['genero'].lower():
+                livros_genero.append(n)
+        if livros_genero == []:
+            print("Não foram encontrados livros desse gênero")
+        else:
+            resultar(livros_genero)
+    elif filtro == "status":
+        livros_status = []
+        for n in acervo:
+            if "disponivel" == n['status'].lower() or "disponível" == n['status'].lower():
+                livros_status.append(n)
+        if livros_status == []:
+            print("Sem livros disponíveis")
+        else:
+            resultar(livros_status)
+    else:
+        print("Opção Inválida")
+
+
+
 while True:
     print("---------------------------------------------------------------------")
     print("                      BIBLIOTECA DA RURALINDA                        ")
@@ -114,7 +149,6 @@ while True:
     print("5. Filtrar livros")
     print("6. Buscar um livro")
     print("7. estatísticas do acervo")
-    print("8. Exportar relatório")
     print("0. Sair")
     a = int(input())
     if a == 0:
@@ -131,3 +165,6 @@ while True:
         alterar()
     elif a == 4:
         excluir()
+    elif a == 5:
+        filtrar()
+        input("\nPressione ENTER para voltar ao menu...")
