@@ -1,4 +1,39 @@
-acervo = []
+import os
+
+ARQUIVO_DADOS = "biblioteca.txt"
+
+def salvar_livros(livros):
+    with open(ARQUIVO_DADOS, "w", encoding="utf-8") as f:
+        for livro in livros:
+            linha = f"{livro['titulo']};{livro['autor']};{livro['genero']};{livro['ano']};{livro['status']}\n"
+            f.write(linha)
+
+def adicionar_livro(livro):
+    with open(ARQUIVO_DADOS, "a", encoding="utf-8") as f:
+        linha = f"{livro['titulo']};{livro['autor']};{livro['genero']};{livro['ano']};{livro['status']}\n"
+        f.write(linha)
+
+def carregar_livros():
+    livros = []
+    if not os.path.exists(ARQUIVO_DADOS):
+        return livros
+    else:
+        with open(ARQUIVO_DADOS, "r", encoding="utf-8") as f:
+            for linha in f:
+                dados = linha.strip().split(";")
+                if len(dados) == 5:
+                    livro = {
+                        "titulo": dados[0],
+                        "autor": dados[1],
+                        "genero": dados[2],
+                        "ano": dados[3],
+                        "status": dados[4]
+                    }
+                    livros.append(livro)
+        return livros
+
+acervo = carregar_livros() # Mantém a memória no baseada no registro do Arquivo (Yan)
+
 def cadastrar():
     titulo = input("Digite o titulo do livro: ")
     autor = input("Digite o autor do livro: ")
@@ -12,7 +47,8 @@ def cadastrar():
         "ano": ano,
         "status": status
     }
-    acervo.append(newbook)
+    acervo.append(newbook) # # Adiciona na memória RAM (Yan)
+    adicionar_livro(newbook)
 
 def listar():
     for n in acervo:
@@ -47,6 +83,7 @@ def alterar():
             n['ano'] = int(input("Digite o ano do livro: "))
             n['status'] = input("Digite o status do livro: ")
             encontrado = True
+            salvar_livros(acervo) # Atualiza o arquivo txt inteiro após alterar (Yan)
             print("\nLivro alterado com sucesso!")
             break
     if encontrado == False:
@@ -59,6 +96,7 @@ def excluir():
         if titulo.lower() == n['titulo'].lower():
             acervo.remove(n)
             encontrado = True
+            salvar_livros(acervo) # Remove no arquivo txt (Yan)
             print("\nLivro excluido com sucesso!")
             input("\nPressione ENTER para voltar ao menu...")
             break
