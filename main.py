@@ -47,7 +47,7 @@ def cadastrar():
         "ano": ano,
         "status": status
     }
-    acervo.append(newbook) # # Adiciona na memória RAM (Yan)
+    acervo.append(newbook) # Adiciona na memória (Yan)
     adicionar_livro(newbook)
 
 def listar():
