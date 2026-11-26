@@ -1,6 +1,6 @@
 import os
 
-ARQUIVO_DADOS = "biblioteca.csv"
+ARQUIVO_DADOS = ("biblioteca.txt")
 
 def salvar_livros(livros):
     with open(ARQUIVO_DADOS, "w", encoding="utf-8") as f:
@@ -70,13 +70,16 @@ def buscar():
     encontrado = False
     for n in acervo:
         if titulo.lower() == n['titulo'].lower():
-            print(f"Livro encontrado! ")
-            print(f"Livro: {n['titulo']}")
+            print("\nLivro encontrado!")
+            print(f"Título: {n['titulo']}")
             print(f"Autor: {n['autor']}")
+            print(f"Gênero: {n['genero']}")
+            print(f"Ano: {n['ano']}")
+            print(f"Status: {n['status']}")
             encontrado = True
             break
-    if encontrado == False:
-        print("Livro não encontrado")
+    if not encontrado:
+        print("\nLivro não encontrado.")
 
 def alterar():
     titulo = input("Digite o titulo do livro que deseja alterar: ")
@@ -104,7 +107,6 @@ def excluir():
             encontrado = True
             salvar_livros(acervo) # Remove no arquivo txt (Yan)
             print("\nLivro excluido com sucesso!")
-            input("\nPressione ENTER para voltar ao menu...")
             break
     if encontrado == False:
         print("Livro não encontrado!")
@@ -136,6 +138,22 @@ def filtrar():
     else:
         print("Opção Inválida")
 
+def estatisticas():
+    total_livros = len(acervo)
+    if total_livros == 0:
+        print("\nNenhum livro cadastrado para gerar estatísticas.")
+        return
+
+    # Conta quantos livros contêm "disponível" (ou "disponivel") no status
+    disponiveis = sum(1 for n in acervo if "disponivel" in n['status'].lower() or "disponível" in n['status'].lower())
+    indisponiveis = total_livros - disponiveis
+
+    print("\n--- ESTATÍSTICAS DO ACERVO ---")
+    print(f"Total de livros cadastrados: {total_livros}")
+    print(f"Livros disponíveis: {disponiveis}")
+    print(f"Livros indisponíveis: {indisponiveis}")
+    print("------------------------------")
+
 
 
 while True:
@@ -155,16 +173,22 @@ while True:
      break
     elif a == 1:
         cadastrar()
+        input("\nPressione ENTER para voltar ao menu...")
     elif a == 2:
         listar()
+        input("\nPressione ENTER para voltar ao menu...")
+    elif a == 3:
+        alterar()
+        input("\nPressione ENTER para voltar ao menu...")
+    elif a == 4:
+        excluir()
+        input("\nPressione ENTER para voltar ao menu...")
+    elif a == 5:
+        filtrar()
         input("\nPressione ENTER para voltar ao menu...")
     elif a == 6:
         buscar()
         input("\nPressione ENTER para voltar ao menu...")
-    elif a == 3:
-        alterar()
-    elif a == 4:
-        excluir()
-    elif a == 5:
-        filtrar()
+    elif a == 7:
+        estatisticas()
         input("\nPressione ENTER para voltar ao menu...")
