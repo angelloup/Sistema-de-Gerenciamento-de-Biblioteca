@@ -1,17 +1,7 @@
-# 📚 Sistema de Gerenciamento de Biblioteca
+Descrição do Projeto: Pensado para ser ferramenta de trabalho para bibliotecários. Um acervo virtual, com função de registrar livros, guardando as informações em arquivos, podendo ser editadas. Possui sistema de busca, além de relatar as estatísticas.
 
-Projeto acadêmico desenvolvido em **Python** para a disciplina de **Programação I**, do curso de **Licenciatura em Ciência da Computação da Universidade Federal Rural de Pernambuco (UFRPE)**.
+Como usar: As opções de interação são mostradas por um menu, para selecionar o comando, deve-se retornar o respectivo número mostrado. Para a função de "cadastrar", "buscar" e "filtrar", o projeto suporta acentuações e caracteres únicos da língua portuguesa. Atente-se a escrever claramente quando utilizar o comando "buscar" e "filtrar".
 
-O sistema tem como objetivo facilitar o gerenciamento de acervos de livros, permitindo o cadastro, a consulta, a atualização e a remoção de registros.
+Objetivo Acadêmico: Aplicar na prática os conhecimentos adquiridos durante a disciplina de Programação I, explorando estruturas de dados, funções, manipulação de arquivos e organização de código em Python.
 
-### ⚙️ Funcionalidades previstas
-- Cadastro de livros com título, autor, gênero, ano de publicação e status.
-- Listagem, busca, edição e remoção de livros.
-- Filtros por gênero e disponibilidade.
-- Geração de estatísticas sobre o acervo.
-- Exportação de relatórios em arquivos de texto.
-
-### 🎯 Objetivo acadêmico
-Aplicar na prática os conhecimentos adquiridos durante a disciplina de Programação I, explorando estruturas de dados, funções, manipulação de arquivos e organização de código em Python.
-
-**Status:** 🚧 Em desenvolvimento.
+Participantes: Bruno Leal, Daniel Dantas, Yan Nário.
