@@ -1,0 +1,5 @@
+.idea/
+.idea-antigo/
+__pycache__/
+.venv/
+biblioteca-backup.txt

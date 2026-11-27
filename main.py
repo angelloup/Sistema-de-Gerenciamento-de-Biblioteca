@@ -192,3 +192,4 @@ while True:
     elif a == 7:
         estatisticas()
         input("\nPressione ENTER para voltar ao menu...")
+
