@@ -40,7 +40,7 @@ def fim_cadastro():
             csv_novo = pd.DataFrame([dados_novos]) #transforma em dataframe o dicionário novo
             csv_atual = pd.concat([csv_atual, csv_novo], ignore_index=True) #concatena o csv atual com os novos valores e atualiza o csv atual
             csv_atual.to_csv("livros.csv", index=False) #volta a formato de csv
-            st.success("Livro excluído com sucesso!")
+            st.success("Livro cadastrado com sucesso!")
             return csv_atual
 
 #serve para gravar novos valores/atualizar o csv, ao transformar ele em texto para conseguir atualizar
