@@ -1,0 +1,15 @@
+Index: biblioteca.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>O Hobbit;J.R.R. Tolkien;Fantasia;1937;Disponível\r\nEu, Robô;Isaac Asimov;Ficção Científica;1950;Disponível\r\nMatemática Básica;V.H.S Lins;Acadêmico;2026;Não Disponível\r\nBreve Curso de Geometria Analítica;N. Yefimov;Acadêmico;2000;Disponível\r\nMatemática Discreta;Kenneth H. Rosen;Acadêmico;2009;Disponível\r\nFunções Trigonómetricas;A. A. Panchishkin e E. T. Shavgulidze;Acadêmico;1986;Não Dispoível\r\nEntendendo Algoritmos;Aditya Y. Bhargava;Acadêmico;2017;Disponível\r\nLições de Cálculo;Felipe Guisoli e Engenheirão ;Acadêmico;2025;Não Disponível\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/biblioteca.txt b/biblioteca.txt
+--- a/biblioteca.txt	(revision 0ecf06914c16889feef27aa2dff451a4dcbb320a)
++++ b/biblioteca.txt	(date 1795738503739)
+@@ -1,4 +1,3 @@
+-O Hobbit;J.R.R. Tolkien;Fantasia;1937;Disponível
+ Eu, Robô;Isaac Asimov;Ficção Científica;1950;Disponível
+ Matemática Básica;V.H.S Lins;Acadêmico;2026;Não Disponível
+ Breve Curso de Geometria Analítica;N. Yefimov;Acadêmico;2000;Disponível

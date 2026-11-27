@@ -27,6 +27,15 @@ else:
         novo_autor = st.text_input("Autor", value=autor_atual)
         novo_genero = st.text_input("Gênero", value=genero_atual)
         novo_ano = st.number_input("Ano", max_value=2026, value=ano_atual, step=1)
+
+        #atualiza o csv com a mesma lógica que a de cima, só que invertendo para agora o csv_atual receber as novas variáveis que é o livro editado
+        if st.button("Salvar alterações"):
+            csv_atual.loc[posicao, "Titulo"] = novo_titulo
+            csv_atual.loc[posicao, "Autor"] = novo_autor
+            csv_atual.loc[posicao, "Genero"] = novo_genero
+            csv_atual.loc[posicao, "Ano"] = novo_ano
+            gravar_csv(csv_atual)
+            st.success("Livro alterado com sucesso!")
     elif acao == "Excluir livro":
         lista_titulos2 = list(csv_atual["Titulo"])
         titulo2 = st.selectbox("Escolha o livro que deseja apagar", lista_titulos2)
@@ -34,5 +43,4 @@ else:
         posicao2 = lista_titulos2.index(titulo2)
         if st.button("Excluir livro"):
             csv_atual = csv_atual.drop(posicao2)
-            salvar_livros(csv_atual)
-            st.success("Livro excluído com sucesso!")
+            gravar_csv(csv_atual)

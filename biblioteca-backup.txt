@@ -1,0 +1,6 @@
+Eu, Robô;Isaac Asimov;Ficção Científica;1950;Disponível
+Matemática Básica;V.H.S Lins;Acadêmico;2026;Não Disponível
+Breve Curso de Geometria Analítica;N. Yefimov;Acadêmico;2000;Disponível
+Matemática Discreta;Kenneth H. Rosen;Acadêmico;2009;Disponível
+Funções Trigonómetricas;A. A. Panchishkin e E. T. Shavgulidze;Acadêmico;1986;Não Dispoível
+Entendendo Algoritmos;Aditya Y. Bhargava;Acadêmica;2017;Disponível
