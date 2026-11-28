@@ -17,6 +17,8 @@
 ![Interface](https://img.shields.io/badge/Interface-Web%20%7C%20CLI-blue?style=flat-square)
 ![Persistência](https://img.shields.io/badge/Persistência-CSV%20%7C%20TXT-orange?style=flat-square)
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Acessar_Aplicação-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://ruralinda.streamlit.app/)
+
 [Sobre](#-sobre-o-projeto) •
 [Funcionalidades](#-funcionalidades) •
 [Tecnologias](#-tecnologias-utilizadas) •
